@@ -28,9 +28,9 @@ export default function Home() {
   return (
     <div className="flex flex-col flex-1 items-center justify-center font-sans justify-between">
       <main className="flex flex-1 w-full flex-col items-center pt-12 pb-4 px-8 bg-[#F4F1F3]">
-        <div className="flex flex-col items-start gap-3 text-center w-full">
+        <div className="flex flex-col items-start justify-center gap-3 text-center w-full">
           <h1 className="text-3xl text-left font-semibold leading-10 tracking-tight text-black">
-            Flyers
+            Grocery Flyers!
           </h1>
           <input
             type="search"
@@ -53,7 +53,7 @@ export default function Home() {
                     animate={{ opacity: 1, scale: 1, y: 0 }}
                     exit={{ opacity: 0, scale: 0.96, y: -8 }}
                     transition={{ duration: 0.7, ease: "easeOut" }}
-                    className="w-full"
+                    className="flex justify-center w-full"
                   >
                     <StoreCard
                       key={store.name}
