@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { StoreCard } from "./card";
 import { motion, AnimatePresence } from "framer-motion";
+import { Search } from "lucide-react";
 
 const STORES = [
   { name: "BTrust", logo: "/btrust.webp", link: "https://www.btrustsupermarket.com/products/richmond-hill-store-flyer" },
@@ -29,19 +30,27 @@ export default function Home() {
     <div className="flex flex-col flex-1 items-center justify-center font-sans justify-between">
       <main className="flex flex-1 w-full flex-col items-center pt-12 pb-4 px-8 bg-[#F4F1F3]">
         <div className="flex flex-col items-start justify-center gap-3 text-center w-full">
-          <h1 className="text-3xl text-left font-semibold leading-10 tracking-tight text-black">
-            Grocery Flyers!
-          </h1>
-          <input
-            type="search"
-            id="search-store"
-            name="q"
-            placeholder="Search stores..."
-            onChange={(e) => setQuery(e.target.value)}
-            value={query}
-            className="w-full h-11 appearance-none rounded-full bg-white px-4 text-base" />
+          <div>
+            <h1 className="text-3xl text-left font-semibold leading-10 tracking-tight text-black">
+              Grocery Flyers!
+            </h1>
+            <p className="text-left text-xs italic text-zinc-400 bg-[#F4F1F3] w-full h-full">
+              Made with 🩷 for my mom {":>"}
+            </p>
+          </div>
+          <div className="relative w-full">
+            <Search className="pointer-events-none absolute left-4 top-1/2 h-[18px] w-[18px] -translate-y-1/2 text-zinc-400" />
+            <input
+              type="search"
+              id="search-store"
+              name="q"
+              placeholder="Search stores..."
+              onChange={(e) => setQuery(e.target.value)}
+              value={query}
+              className="w-full h-11 pl-11 appearance-none rounded-full bg-white px-4 text-base" /></div>
 
-          <div className="flex flex-col justify-center items-center gap-4 w-full h-full">
+
+          <div className="flex flex-col justify-center items-center gap-3 w-full h-full pt-2">
             <AnimatePresence mode="popLayout">
               {filteredStores
                 .filter((store) => normalize(store.name).toLowerCase().includes(query.trim().toLowerCase()))
@@ -66,7 +75,7 @@ export default function Home() {
         </div>
 
       </main >
-      <p className="text-xs text-center text-zinc-300 bg-[#F4F1F3] w-full h-full px-8 pb-3">
+      <p className="text-[10px] text-center text-zinc-300 bg-[#F4F1F3] w-full h-full px-8 pb-3">
         All flyers, store names, logos, and icons are the property of their
         respective owners and are used for informational purposes only. This app is
         not affiliated with or endorsed by any listed store. Store owner? {" "}
