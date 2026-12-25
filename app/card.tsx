@@ -1,4 +1,11 @@
-export function StoreCard({ storeName, storeIcon, storeLink }) {
+
+type StoreCardProps = {
+    storeName: string;
+    storeIcon: string;
+    storeLink: string;
+};
+
+export function StoreCard({ storeName, storeIcon, storeLink }: StoreCardProps) {
     return (
         <div className="w-full h-full">
             <a href={storeLink} target="_blank" rel="noopener noreferrer" className="block overflow-hidden">
